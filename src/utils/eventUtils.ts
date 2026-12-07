@@ -240,3 +240,52 @@ export function splitEventsByStatus(events: EventItem[], referenceDate = new Dat
 
   return { upcomingEvents, pastEvents };
 }
+
+/** Nigeria (Africa/Lagos) is UTC+1 all year with no daylight saving. */
+const LAGOS_OFFSET = '+01:00';
+
+/** End of the deadline day in Africa/Lagos, as a timestamp. */
+export function getSubmissionDeadlineTimestamp(event: Pick<EventItem, 'submissionDeadline'>) {
+  if (!event.submissionDeadline || !/^\d{4}-\d{2}-\d{2}$/.test(event.submissionDeadline)) return null;
+  const timestamp = Date.parse(`${event.submissionDeadline}T23:59:59${LAGOS_OFFSET}`);
+  return Number.isNaN(timestamp) ? null : timestamp;
+}
+
+/** true / false when the event has a deadline; null when it has none. */
+export function isSubmissionOpen(event: Pick<EventItem, 'submissionDeadline'>, referenceDate = new Date()) {
+  const deadline = getSubmissionDeadlineTimestamp(event);
+  return deadline === null ? null : referenceDate.getTime() <= deadline;
+}
+
+export function formatIsoDateLong(value?: string) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value ?? '';
+  const [year, month, day] = value.split('-').map(Number);
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+}
+
+export type EventDetailBlock =
+  | { kind: 'heading'; text: string }
+  | { kind: 'paragraph'; text: string }
+  | { kind: 'list'; ordered: boolean; items: string[] };
+
+/** Parses the plain-text `details` field into blocks. Output is rendered as text only, never as HTML. */
+export function parseEventDetails(details?: string): EventDetailBlock[] {
+  if (!details) return [];
+  const blocks: EventDetailBlock[] = [];
+  for (const rawLine of details.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const heading = line.match(/^#{2,3}\s+(.+)$/);
+    const bullet = line.match(/^[-*•]\s+(.+)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+    if (heading) blocks.push({ kind: 'heading', text: heading[1] });
+    else if (bullet || numbered) {
+      const ordered = Boolean(numbered);
+      const text = (bullet ?? numbered)![1];
+      const last = blocks[blocks.length - 1];
+      if (last?.kind === 'list' && last.ordered === ordered) last.items.push(text);
+      else blocks.push({ kind: 'list', ordered, items: [text] });
+    } else blocks.push({ kind: 'paragraph', text: line });
+  }
+  return blocks;
+}

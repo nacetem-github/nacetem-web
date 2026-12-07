@@ -18,3 +18,6 @@ public/uploads/**/*.avi
 public/uploads/**/*.wmv
 public/uploads/**/*.mkv
 !public/uploads/**/README.md
+# Curated official promotional videos (small, H.264, served from the site).
+!public/uploads/events/videos/2026/nigerialics-conference-2026/nigerialics-conference-2026.mp4
+!public/uploads/events/videos/2026/nigerialics-phd-academy-2026/nigerialics-phd-academy-2026.mp4

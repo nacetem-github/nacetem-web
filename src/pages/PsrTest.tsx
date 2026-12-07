@@ -2,17 +2,16 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
-  ArrowRight,
   Award,
   BarChart3,
   BookOpen,
   CheckCircle2,
   FileText,
   Target,
-  TrendingUp,
-  Users
+  TrendingUp
 } from 'lucide-react';
 import { assets } from '../assets';
+import PsrTestimonials from '../components/PsrTestimonials';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -259,11 +258,9 @@ const sampleAverageScore = 78;
 const sampleReadiness = 73;
 const strongestChapter = { chapter: "Chapter 5", title: "Performance Management System", score: 91 };
 const weakestChapter = { chapter: "Chapter 3", title: "Prescribed Examination for Confirmation", score: 62 };
-const recommendedChapter = chapters[12];
 
 const totalAttempts = analyticsData.reduce((total, item) => total + item.visitors, 0);
 const averageSuccessRate = analyticsData.reduce((total, item) => total + item.successRate, 0) / analyticsData.length;
-const difficultChapters = [...analyticsData].sort((a, b) => a.successRate - b.successRate).slice(0, 5);
 
 const ScoreTrendChart = ({ data }: { data: typeof scoreTrend }) => {
   const width = 600;
@@ -376,55 +373,6 @@ const ScoreTrendChart = ({ data }: { data: typeof scoreTrend }) => {
         <tbody>
           {data.map((item) => (
             <tr key={item.attempt}><td>{item.attempt}</td><td>{item.score}%</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </figure>
-  );
-};
-
-const AttemptsChart = ({ data }: { data: typeof analyticsData }) => {
-  const maxValue = Math.max(...data.map(item => item.visitors));
-
-  return (
-    <figure>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3" role="list" aria-label="Sample test attempts by chapter">
-        {data.map((item) => (
-          <div
-            key={item.chapter}
-            className="rounded-lg p-2 focus-within:ring-2 focus-within:ring-blue-500"
-            role="listitem"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs mb-2">
-              <span className="font-bold text-slate-900">{item.chapter}</span>
-              <span className="font-bold text-blue-600">{item.visitors.toLocaleString()}</span>
-            </div>
-            <div
-              className="h-2.5 bg-slate-100 rounded-full overflow-hidden"
-              role="progressbar"
-              tabIndex={0}
-              aria-label={`${item.chapter}: ${item.visitors} sample attempts`}
-              aria-valuemin={0}
-              aria-valuemax={maxValue}
-              aria-valuenow={item.visitors}
-            >
-              <div
-                className="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"
-                style={{ width: `${(item.visitors / maxValue) * 100}%` }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <table className="sr-only">
-        <caption>Sample attempts by chapter</caption>
-        <thead>
-          <tr><th>Chapter</th><th>Attempts</th></tr>
-        </thead>
-        <tbody>
-          {data.map((item) => (
-            <tr key={item.chapter}><td>{item.chapter}</td><td>{item.visitors}</td></tr>
           ))}
         </tbody>
       </table>
@@ -610,25 +558,27 @@ export default function PsrTest() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
-              className="bg-slate-900 text-white rounded-[11px] border border-slate-900 p-6 sm:p-8 shadow-sm"
+              className="rounded-2xl overflow-hidden bg-black shadow-sm flex items-center justify-center"
             >
-              <div className="w-11 h-11 bg-white/10 rounded-lg flex items-center justify-center mb-6">
-                <ArrowRight className="w-5 h-5 text-gold" />
+              <div className="relative w-full max-w-md lg:max-w-none mx-auto">
+                <img
+                  src={assets.psrQuizPromoImage}
+                  alt="Recommended next step: PSR Quiz Game. Hit the buzzer! Play a round. Dare a colleague to beat your score."
+                  width={1280}
+                  height={1223}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full h-auto"
+                />
+                <a
+                  href="https://psrquest.nacetem.gov.ng/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Play PSR Quiz Game Now"
+                  className="absolute rounded-full transition-all duration-300 hover:scale-105 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  style={{ bottom: "5%", left: "21%", width: "58%", height: "11%" }}
+                />
               </div>
-              <p className="text-xs font-bold text-gold uppercase tracking-widest mb-3">Recommended Next Step</p>
-              <h4 className="text-2xl font-serif mb-3">{recommendedChapter.chapter}</h4>
-              <p className="text-white font-bold mb-3">{recommendedChapter.title}</p>
-              <p className="text-slate-300 text-sm leading-relaxed mb-8">
-                Continue with the next incomplete chapter to improve coverage and raise the sample readiness score.
-              </p>
-              <a
-                href={recommendedChapter.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full px-4 py-3 bg-gold text-slate-900 font-bold text-xs tracking-widest uppercase hover:bg-white transition-colors rounded-[6px]"
-              >
-                Take Recommended Test <ArrowRight className="w-4 h-4 ml-2" />
-              </a>
             </motion.div>
           </div>
 
@@ -674,74 +624,6 @@ export default function PsrTest() {
             </motion.div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="bg-white rounded-[11px] border border-slate-200 p-6 sm:p-8 shadow-sm"
-            >
-              <div className="flex items-start gap-3 mb-8">
-                <div className="w-10 h-10 shrink-0 bg-gold/10 rounded-lg flex items-center justify-center">
-                  <BarChart3 className="w-5 h-5 text-gold" />
-                </div>
-                <div>
-                  <h4 className="text-lg font-serif text-slate-900">Chapters Needing More Revision</h4>
-                  <p className="text-sm text-slate-600">Lowest sample success rates</p>
-                </div>
-              </div>
-
-              <div className="space-y-5">
-                {difficultChapters.map((item) => (
-                  <div key={item.chapter}>
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm mb-2">
-                      <span className="font-bold text-slate-900">{item.chapter}</span>
-                      <span className="text-slate-600">{item.successRate}% success</span>
-                    </div>
-                    <div
-                      className="h-2 bg-slate-100 rounded-full overflow-hidden focus:ring-2 focus:ring-gold focus:ring-offset-2 outline-none"
-                      role="progressbar"
-                      tabIndex={0}
-                      aria-label={`${item.chapter}: ${item.successRate} percent sample success rate`}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={item.successRate}
-                    >
-                      <div
-                        className="h-full bg-gold rounded-full"
-                        style={{ width: `${item.successRate}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="bg-white rounded-[11px] border border-slate-200 p-6 sm:p-8 shadow-sm"
-            >
-              <div className="flex items-start gap-3 mb-8">
-                <div className="w-10 h-10 shrink-0 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Users className="w-5 h-5 text-blue-600" />
-                </div>
-                <div>
-                  <h4 className="text-lg font-serif text-slate-900">Sample Attempts by Chapter</h4>
-                  <p className="text-sm text-slate-600">Illustrative engagement across all tests</p>
-                </div>
-              </div>
-              <AttemptsChart data={analyticsData} />
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="text-slate-600">Sample Total Attempts:</span>
-                <span className="font-bold text-blue-600">{totalAttempts.toLocaleString()}</span>
-              </div>
-            </motion.div>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6">
             <div className="bg-white rounded-[11px] border border-slate-200 p-6 text-center">
               <div className="text-3xl font-bold text-gold mb-2">{totalAttempts.toLocaleString()}</div>
@@ -758,6 +640,9 @@ export default function PsrTest() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials Section */}
+      <PsrTestimonials />
     </div>
   );
 }

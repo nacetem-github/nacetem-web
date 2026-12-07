@@ -9,6 +9,8 @@ import capacityImage from './assets/images/pages/capacity-building.optimized.jpg
 import seminarImage from './assets/images/pages/seminar-series.optimized.jpg';
 import policyImage from './assets/images/pages/policy-research.optimized.jpg';
 import psrImage from './assets/images/pages/psr-test.optimized.jpg';
+import psrQuizPromoImage from './assets/images/pages/psr-quiz-game-promo.jpg';
+import psrAkandeImage from './assets/images/pages/psr-akande-oyebola-bejide.jpg';
 import aiEcosystemImage from './assets/images/pages/ai-ecosystem.jpeg';
 import digitalAcademyImage from './assets/images/pages/digital-academy.optimized.jpg';
 import mtechDigitalMarketingImage from './assets/images/pages/mtech-digital-marketing.optimized.jpg';
@@ -39,6 +41,8 @@ export const assets = {
   seminarImage,
   policyImage,
   psrImage,
+  psrQuizPromoImage,
+  psrAkandeImage,
   aiEcosystemImage,
   digitalAcademyImage,
   mtechDigitalMarketingImage,

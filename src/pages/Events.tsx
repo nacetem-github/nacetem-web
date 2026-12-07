@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { assets } from '../assets';
 import { useData } from '../contexts/DataContext';
 import { archivedPastEvents } from '../data/pastEvents';
+import { SubmissionDeadlineBadge } from '../components/SubmissionDeadlineBadge';
 import { getArchivedEventReportByTitle } from '../data/eventReports';
 import { eventFallbackImages, formatEventTime, getEventSlug, sortByNewestFirst, splitEventsByStatus } from '../utils/eventUtils';
 
@@ -138,7 +139,7 @@ export default function Events() {
                     {activeUpcomingEvent.flyerUrl ? (
                       <img
                         src={activeUpcomingEvent.flyerUrl}
-                        alt={activeUpcomingEvent.title}
+                        alt={activeUpcomingEvent.flyerAlt ?? activeUpcomingEvent.title}
                         className="w-full h-full object-contain object-center"
                       />
                     ) : (
@@ -168,6 +169,7 @@ export default function Events() {
                       <span className="inline-flex items-center bg-white border border-slate-200 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-600">
                         <Video className="w-3.5 h-3.5 mr-2" /> {activeUpcomingEvent.format ?? 'Hybrid'}
                       </span>
+                      <SubmissionDeadlineBadge event={activeUpcomingEvent} className="text-xs" />
                     </div>
                     <h4 className="text-2xl font-serif text-slate-900 mb-4 leading-tight group-hover:text-emerald-700 transition-colors">
                       {activeUpcomingEvent.title}

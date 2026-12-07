@@ -9,6 +9,7 @@ import { UpcomingEventCountdown } from '../components/UpcomingEventCountdown';
 import { formatEventTime, getEventSlug, splitEventsByStatus } from '../utils/eventUtils';
 import { officialMandates, officialMission, officialVision } from '../data/institutionalProfile';
 import { AnnouncementSlider } from '../components/AnnouncementSlider';
+import { SubmissionDeadlineBadge } from '../components/SubmissionDeadlineBadge';
 import { FeaturedEventPopup } from '../components/FeaturedEventPopup';
 import { VideoShowcase } from '../components/VideoShowcase';
 import type { VideoItem } from '../types/content';
@@ -632,7 +633,7 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr]">
                   <div className="image-frame min-h-[280px] bg-slate-100">
                     {activeEvent.flyerUrl ? (
-                      <img src={activeEvent.flyerUrl} alt={`${activeEvent.title} flyer`} loading="lazy" decoding="async" className="h-full w-full object-contain object-center" />
+                      <img src={activeEvent.flyerUrl} alt={activeEvent.flyerAlt ?? `${activeEvent.title} flyer`} loading="lazy" decoding="async" className="h-full w-full object-contain object-center" />
                     ) : (
                       <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-slate-950">
                         <img src={assets.capacityImage} alt="" aria-hidden="true" className="h-full w-full object-cover opacity-20" />
@@ -653,6 +654,8 @@ export default function Home() {
                         <MapPin className="mr-1.5 mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{activeEvent.location}</span>
                       </span>
                       {activeEvent.fee && <span className="inline-flex items-center bg-slate-100 px-3 py-1.5 text-[10px] uppercase tracking-widest font-bold text-slate-500">Fee: {activeEvent.fee}</span>}
+                      {activeEvent.format && !activeEvent.location.toLowerCase().includes(activeEvent.format.toLowerCase()) && <span className="inline-flex items-center bg-slate-100 px-3 py-1.5 text-[10px] uppercase tracking-widest font-bold text-slate-500">{activeEvent.format}</span>}
+                      <SubmissionDeadlineBadge event={activeEvent} className="text-[10px]" />
                     </div>
                     <h3 className="mb-4 font-serif text-2xl leading-tight text-slate-900 transition-colors hover:text-emerald-700 sm:text-3xl">{activeEvent.title}</h3>
                     <p className="mb-6 text-sm leading-7 text-slate-600">{activeEvent.description}</p>

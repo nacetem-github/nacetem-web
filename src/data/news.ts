@@ -1,4 +1,5 @@
 import { assets } from '../assets';
+import { nigeriaLicsNews2026 } from './nigerialics2026';
 
 export type NewsArticle = {
   id: string;
@@ -11,9 +12,15 @@ export type NewsArticle = {
   content: string[];
   image: string;
   imageAlt: string;
+  /** Slug of the related event page, if any. */
+  eventSlug?: string;
 };
 
+/** Official announcements that must stay visible even when news is served from the CMS database. */
+export const pinnedNewsIds = nigeriaLicsNews2026.map((article) => article.id);
+
 export const newsArticles: NewsArticle[] = [
+  ...nigeriaLicsNews2026,
   {
     id: 'digital-filing-shift-save-nigeria-5bn',
     title: 'Digital Filing Shift to Save Nigeria N5bn, Says NACETEM DG',
