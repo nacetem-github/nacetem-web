@@ -90,8 +90,12 @@ export default function NewsDetail() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <div className="image-frame rounded-2xl border border-slate-200 shadow-sm mb-12">
-              <img src={article.image} alt={article.imageAlt} className="w-full h-[260px] sm:h-[420px] object-cover" />
+            <div className={`image-frame rounded-2xl border border-slate-200 shadow-sm mb-12 ${article.eventSlug ? 'bg-slate-900' : ''}`}>
+              <img
+                src={article.image}
+                alt={article.imageAlt}
+                className={article.eventSlug ? 'mx-auto w-full h-auto max-h-[900px] object-contain' : 'w-full h-[260px] sm:h-[420px] object-cover'}
+              />
             </div>
 
             <article className="max-w-3xl mx-auto">
@@ -117,6 +121,14 @@ export default function NewsDetail() {
                 >
                   <ArrowLeft className="h-4 w-4 mr-2" /> Back to News
                 </Link>
+                {article.eventSlug && (
+                  <Link
+                    to={`/events/${article.eventSlug}`}
+                    className="inline-flex items-center justify-center px-6 py-3 bg-emerald-700 text-white text-xs font-bold uppercase tracking-widest rounded-[6px] hover:bg-emerald-800 transition-colors"
+                  >
+                    <Calendar className="h-4 w-4 mr-2" /> View Event
+                  </Link>
+                )}
                 {videoUrl && (
                   <a
                     href={videoUrl}

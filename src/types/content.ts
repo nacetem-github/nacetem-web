@@ -19,6 +19,8 @@ export interface NewsItem extends ManagedFields {
   image: string;
   imageAlt: string;
   sourceFileUrl?: string;
+  /** Slug of a related event; adds a "View Event" link to the article. */
+  eventSlug?: string;
 }
 
 export interface GalleryItem extends ManagedFields {
@@ -63,6 +65,29 @@ export interface EventItem extends ManagedFields {
   onlineMeetingId?: string;
   onlinePasscode?: string;
   sourceFileUrl?: string;
+  /** Short category label, e.g. "Conference". */
+  category?: string;
+  theme?: string;
+  /** YYYY-MM-DD; treated as the end of that day in Africa/Lagos. */
+  submissionDeadline?: string;
+  /** What the deadline applies to, e.g. "Abstract submission". */
+  submissionLabel?: string;
+  /**
+   * Structured body text. Lines starting with "## " are section headings,
+   * "- " are bullets, "1. " are numbered items; other lines are paragraphs.
+   * Rendered as plain text (never as HTML).
+   */
+  details?: string;
+  contactPersons?: string[];
+  contactEmails?: string[];
+  flyerAlt?: string;
+  videoUrl?: string;
+  videoTitle?: string;
+  videoPosterUrl?: string;
+  relatedEventId?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  tags?: string[];
 }
 
 export interface SeminarItem extends ManagedFields {
@@ -115,6 +140,8 @@ export interface AnnouncementItem extends ManagedFields {
   category: AnnouncementCategory;
   actionLabel?: string;
   actionUrl?: string;
+  secondaryActionLabel?: string;
+  secondaryActionUrl?: string;
   startsAt: string;
   endsAt: string;
   priority: number;

@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { supabase } from '../lib/supabase';
 import { assets } from '../assets';
-import { newsArticles as seededNews } from '../data/news';
+import { newsArticles as seededNews, pinnedNewsIds } from '../data/news';
 import { defaultPublications } from '../data/publications';
+import { nigeriaLicsAnnouncement2026, nigeriaLicsEvents2026 } from '../data/nigerialics2026';
 import type { AnnouncementItem, CmsContentType, EventItem, GalleryItem, NewsItem, PublicationItem, SeminarItem, VideoItem } from '../types/content';
 
 export type { AnnouncementItem, EventItem, GalleryItem, NewsItem, PublicationItem, SeminarItem, VideoItem } from '../types/content';
@@ -19,7 +20,7 @@ const defaultGallery: GalleryItem[] = [
   { id: 'gallery-dashboard', title: 'STI Dashboard & Databank', imageUrl: assets.dashboardImage, imageAlt: 'NACETEM STI Dashboard and Databank', album: 'Digital Platforms' },
   { id: 'gallery-media', title: 'Media Engagement', imageUrl: assets.ntaImage, imageAlt: 'NACETEM media engagement', album: 'Media Engagements' },
 ].map((item, index) => ({ ...item, url: item.imageUrl, status: 'published' as const, featured: index < 6, publishedAt: now }));
-const defaultEvents: EventItem[] = [{
+const defaultEvents: EventItem[] = [...nigeriaLicsEvents2026, {
   id: 'nigeria-eu-info-day-matchmaking-2026',
   title: 'Nigeria–EU Info Day and Matchmaking Event',
   slug: 'nigeria-eu-info-day-matchmaking-2026',
@@ -57,7 +58,7 @@ const defaultEvents: EventItem[] = [{
   location: 'NACETEM South-West Office, 9 Kofo Abayomi Street, V.I. Lagos', format: 'Hybrid', flyerUrl: '/uploads/events/flyers/2026/entrepreneurship-innovation-driving-organisation-change/flyer.jpeg', fee: 'N300,000',
   contactPhones: ['07033091950', '08033640647'], contactEmail: 'nacetemsouthwest@gmail.com', status: 'published', featured: true, publishedAt: now,
 }];
-const defaultAnnouncements: AnnouncementItem[] = [{
+const defaultAnnouncements: AnnouncementItem[] = [nigeriaLicsAnnouncement2026, {
   id: 'nigeria-eu-info-day-matchmaking-announcement-2026',
   title: 'Nigeria–EU Info Day and Matchmaking Event — Today at 12:00 p.m. WAT',
   message: 'Join NACETEM and the Ministry of Science, Technology and Innovation to explore Horizon Europe, Erasmus+ and European Solidarity Corps open calls and matchmaking opportunities.',
@@ -114,6 +115,11 @@ function withDefaultEvents(items: EventItem[]) {
   const ids = new Set(items.map((item) => item.id));
   return [...items, ...defaultEvents.filter((item) => !ids.has(item.id))];
 }
+function withPinnedNews(items: NewsItem[]) {
+  if (!items.length) return defaultNews;
+  const ids = new Set(items.map((item) => item.id));
+  return [...items, ...defaultNews.filter((item) => pinnedNewsIds.includes(item.id) && !ids.has(item.id))];
+}
 function withDefaultAnnouncements(items: AnnouncementItem[]) {
   const ids = new Set(items.map((item) => item.id));
   return [...items, ...defaultAnnouncements.filter((item) => !ids.has(item.id))];
@@ -147,14 +153,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
         if (!error && data) {
           (Object.keys(setters) as CmsContentType[]).forEach((type) => {
             const items = data.filter((row) => row.type === type).map((row) => ({ ...row.data, id: row.id, createdAt: row.created_at, updatedAt: row.updated_at }));
-            setters[type](type === 'publication' ? withDefaultPublications(items as PublicationItem[]) : type === 'video' ? withDefaultVideos(items as VideoItem[]) : type === 'event' ? withDefaultEvents(items as EventItem[]) : type === 'announcement' ? withDefaultAnnouncements(items as AnnouncementItem[]) : items.length ? items : defaults[type]);
+            setters[type](type === 'news' ? withPinnedNews(items as NewsItem[]) : type === 'publication' ? withDefaultPublications(items as PublicationItem[]) : type === 'video' ? withDefaultVideos(items as VideoItem[]) : type === 'event' ? withDefaultEvents(items as EventItem[]) : type === 'announcement' ? withDefaultAnnouncements(items as AnnouncementItem[]) : items.length ? items : defaults[type]);
           });
           return;
         }
       }
       (Object.keys(setters) as CmsContentType[]).forEach((type) => {
         const items = localItems<any>(type, defaults[type] as any[]);
-        setters[type](type === 'publication' ? withDefaultPublications(items) : type === 'video' ? withDefaultVideos(items) : type === 'event' ? withDefaultEvents(items) : type === 'announcement' ? withDefaultAnnouncements(items) : items);
+        setters[type](type === 'news' ? withPinnedNews(items) : type === 'publication' ? withDefaultPublications(items) : type === 'video' ? withDefaultVideos(items) : type === 'event' ? withDefaultEvents(items) : type === 'announcement' ? withDefaultAnnouncements(items) : items);
       });
     } finally { setIsLoading(false); }
   })(); }, []);

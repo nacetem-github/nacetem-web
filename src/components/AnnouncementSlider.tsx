@@ -24,9 +24,12 @@ export function AnnouncementSlider({ announcements }: { announcements: Announcem
   if (!active.length) return null;
   const item = active[activeIndex];
   const actionClass = 'inline-flex w-full shrink-0 items-center justify-center rounded-md bg-white px-5 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-emerald-900 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto';
-  const action = item.actionUrl && item.actionLabel ? item.actionUrl.startsWith('/')
-    ? <Link to={item.actionUrl} className={actionClass}>{item.actionLabel}</Link>
-    : <a href={item.actionUrl} target="_blank" rel="noreferrer" className={actionClass}>{item.actionLabel}</a> : null;
+  const secondaryClass = 'inline-flex w-full shrink-0 items-center justify-center rounded-md border border-white/70 px-5 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto';
+  const renderAction = (url: string | undefined, label: string | undefined, className: string) => url && label ? url.startsWith('/')
+    ? <Link to={url} className={className}>{label}</Link>
+    : <a href={url} target="_blank" rel="noreferrer" className={className}>{label}</a> : null;
+  const action = renderAction(item.actionUrl, item.actionLabel, actionClass);
+  const secondaryAction = renderAction(item.secondaryActionUrl, item.secondaryActionLabel, secondaryClass);
 
   return <section aria-label="Important announcements" aria-live="polite" className="border-b border-emerald-700 bg-emerald-900 text-white">
     <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
@@ -40,6 +43,7 @@ export function AnnouncementSlider({ announcements }: { announcements: Announcem
       </div>
       <div className="flex w-full flex-wrap items-center gap-2 self-start sm:w-auto lg:self-center">
         {action}
+        {secondaryAction}
         {active.length > 1 && <>
           <button type="button" onClick={() => setActiveIndex((current) => (current - 1 + active.length) % active.length)} className="rounded-full p-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white" aria-label="Previous announcement"><ChevronLeft className="h-5 w-5" /></button>
           <span className="text-xs tabular-nums text-emerald-100">{activeIndex + 1}/{active.length}</span>
