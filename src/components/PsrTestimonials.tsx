@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BadgeCheck, CheckCircle2, ChevronLeft, ChevronRight, MessageSquarePlus, Quote, Send, Star } from 'lucide-react';
+import { Award, BadgeCheck, CheckCircle2, ChevronLeft, ChevronRight, MessageSquarePlus, Quote, Send, Star } from 'lucide-react';
+import { assets } from '../assets';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -489,6 +490,61 @@ const TestimonyForm = ({ onSubmit }: { onSubmit: (item: Omit<Testimonial, "id" |
   );
 };
 
+const FeaturedTestimonial = () => (
+  <motion.figure
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    variants={fadeInUp}
+    className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#00210f] via-emerald-800 to-slate-900 text-white shadow-lg mb-8"
+  >
+    <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+
+    <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-10 p-5 sm:p-8 lg:p-10">
+      <div className="w-full max-w-xs sm:max-w-sm lg:max-w-none mx-auto lg:mx-0">
+        <div className="relative h-full aspect-[4/5] lg:aspect-auto lg:min-h-[420px] rounded-xl overflow-hidden border-2 border-gold/80 shadow-xl">
+          <img
+            src={assets.psrAkandeImage}
+            alt="Akande Oyebola Bejide, Deputy Director, Ministry of Finance"
+            width={859}
+            height={1280}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col justify-center">
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-slate-900 text-[11px] font-bold uppercase tracking-wider">
+            <Award className="w-3.5 h-3.5" aria-hidden="true" />
+            1st Overall in the Federation
+          </span>
+          <span className="inline-flex items-center px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white text-[11px] font-bold uppercase tracking-wider">
+            Promotion Examination
+          </span>
+        </div>
+
+        <Quote className="w-8 h-8 text-gold/70 mb-3" aria-hidden="true" />
+        <blockquote className="text-lg sm:text-xl lg:text-2xl font-serif leading-relaxed text-white/95">
+          <p>
+            Practicing consistently with the PSR Test Portal sharpened my recall of the Public Service Rules and turned complex scenarios into second nature. It played a major role in helping me finish 1st in the entire federation.
+          </p>
+        </blockquote>
+
+        <figcaption className="flex items-stretch gap-4 mt-8 pt-6 border-t border-white/15">
+          <span className="w-1 rounded-full bg-gold" aria-hidden="true" />
+          <div>
+            <p className="text-lg font-bold text-white">Akande Oyebola Bejide</p>
+            <p className="text-sm font-bold text-gold uppercase tracking-widest mt-1">Deputy Director (Grade Level 16), Ministry of Finance</p>
+          </div>
+        </figcaption>
+      </div>
+    </div>
+  </motion.figure>
+);
+
 export default function PsrTestimonials() {
   const [submitted, setSubmitted] = React.useState<Testimonial[]>(loadSubmitted);
   const [focusLatestSignal, setFocusLatestSignal] = React.useState(0);
@@ -523,6 +579,8 @@ export default function PsrTestimonials() {
             Testimonials
           </span>
         </div>
+
+        <FeaturedTestimonial />
 
         {useCarousel ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>

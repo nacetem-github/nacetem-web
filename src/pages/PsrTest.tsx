@@ -2,7 +2,6 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
-  ArrowRight,
   Award,
   BarChart3,
   BookOpen,
@@ -259,7 +258,6 @@ const sampleAverageScore = 78;
 const sampleReadiness = 73;
 const strongestChapter = { chapter: "Chapter 5", title: "Performance Management System", score: 91 };
 const weakestChapter = { chapter: "Chapter 3", title: "Prescribed Examination for Confirmation", score: 62 };
-const recommendedChapter = chapters[12];
 
 const totalAttempts = analyticsData.reduce((total, item) => total + item.visitors, 0);
 const averageSuccessRate = analyticsData.reduce((total, item) => total + item.successRate, 0) / analyticsData.length;
@@ -560,25 +558,27 @@ export default function PsrTest() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
-              className="bg-slate-900 text-white rounded-[11px] border border-slate-900 p-6 sm:p-8 shadow-sm"
+              className="rounded-2xl overflow-hidden bg-black shadow-sm flex items-center justify-center"
             >
-              <div className="w-11 h-11 bg-white/10 rounded-lg flex items-center justify-center mb-6">
-                <ArrowRight className="w-5 h-5 text-gold" />
+              <div className="relative w-full max-w-md lg:max-w-none mx-auto">
+                <img
+                  src={assets.psrQuizPromoImage}
+                  alt="Recommended next step: PSR Quiz Game. Hit the buzzer! Play a round. Dare a colleague to beat your score."
+                  width={1280}
+                  height={1223}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full h-auto"
+                />
+                <a
+                  href="https://psrquest.nacetem.gov.ng/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Play PSR Quiz Game Now"
+                  className="absolute rounded-full transition-all duration-300 hover:scale-105 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  style={{ bottom: "5%", left: "21%", width: "58%", height: "11%" }}
+                />
               </div>
-              <p className="text-xs font-bold text-gold uppercase tracking-widest mb-3">Recommended Next Step</p>
-              <h4 className="text-2xl font-serif mb-3">{recommendedChapter.chapter}</h4>
-              <p className="text-white font-bold mb-3">{recommendedChapter.title}</p>
-              <p className="text-slate-300 text-sm leading-relaxed mb-8">
-                Continue with the next incomplete chapter to improve coverage and raise the sample readiness score.
-              </p>
-              <a
-                href={recommendedChapter.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full px-4 py-3 bg-gold text-slate-900 font-bold text-xs tracking-widest uppercase hover:bg-white transition-colors rounded-[6px]"
-              >
-                Take Recommended Test <ArrowRight className="w-4 h-4 ml-2" />
-              </a>
             </motion.div>
           </div>
 
