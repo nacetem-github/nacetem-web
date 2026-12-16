@@ -221,6 +221,23 @@ const chapters: Chapter[] = [
     chapter: "Chapter 17",
     title: "Application of the public service Rule to federal Government Parastatals",
     url: "https://docs.google.com/forms/d/e/1FAIpQLSec2pFYmdBuaX8uReixvaLT4JAa4ouo_pWvqRXIdAUHBl4u5w/viewform?usp=sharing&ouid=117472840774183694399"
+  },
+  {
+    chapter: "Chapter 18",
+    title: "Nigerian Foreign Service Regulations",
+    links: [
+      { label: "Part 1", url: "https://docs.google.com/forms/d/e/1FAIpQLSeBgFb9Q9V8CseK7F2gl5uNUkuO10NSow0-1VY_iq9L26nA4w/viewform?usp=dialog" },
+      { label: "Part 2", url: "https://docs.google.com/forms/d/e/1FAIpQLSfhoU3uzZ0KvJxve19xYyVU2Pot7pBXcDi2jgr9KfZQGVmzxw/viewform?usp=dialog" },
+      { label: "Part 3", url: "https://docs.google.com/forms/d/e/1FAIpQLScA_I-A-eW7cFA1b4Rk5DkK0CnS44MPq4cMT2PfM-cNgV81Aw/viewform?usp=publish-editor" },
+      { label: "Part 4", url: "https://docs.google.com/forms/d/e/1FAIpQLSeqQSmLgjlUF3_kprg0yxL-_Nu76SMbWQWQp0m7b3RcA0N8Og/viewform?usp=publish-editor" },
+      { label: "Part 5", url: "https://docs.google.com/forms/d/e/1FAIpQLScubf_fNXPX-UVeoNLeJK3FJoh2Qa5xuBDFu3Gl07bfnM8a4Q/viewform?usp=dialog" },
+      { label: "Part 6", url: "https://docs.google.com/forms/d/e/1FAIpQLSf8Avs3y8ciu3z-f9STKK89XWJLMgLLSYSRk85RZtg30l0F0Q/viewform?usp=dialog" }
+    ]
+  },
+  {
+    chapter: "Chapter 19",
+    title: "Procedures for Amending the Public Service Rules",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfwm4GiOo3mmPEuw-OJWHz6GjP6tdGTFGYZgFNZbvg76b0jaA/viewform?usp=dialog"
   }
 ];
 
