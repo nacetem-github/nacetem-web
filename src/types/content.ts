@@ -19,6 +19,7 @@ export interface NewsItem extends ManagedFields {
   image: string;
   imageAlt: string;
   sourceFileUrl?: string;
+  relatedPublicationsUrl?: string;
   /** Slug of a related event; adds a "View Event" link to the article. */
   eventSlug?: string;
 }
