@@ -11,7 +11,7 @@ type CmsItem = NewsItem | EventItem | GalleryItem | SeminarItem | PublicationIte
 type Setter = Dispatch<SetStateAction<any[]>>;
 
 const now = new Date().toISOString();
-const defaultNews: NewsItem[] = seededNews.map((article, index) => ({ ...article, status: 'published', featured: index < 6, publishedAt: article.date }));
+const defaultNews: NewsItem[] = seededNews.map((article, index) => ({ ...article, status: 'published', featured: index < 6 || article.id === 'cyphercrescent-final-report-featured-2026', publishedAt: article.date }));
 const defaultGallery: GalleryItem[] = [
   { id: 'gallery-engagement', title: 'Institutional Engagement', imageUrl: assets.bayelsaNewsImage, imageAlt: 'NACETEM institutional engagement', album: 'Institutional Engagements' },
   { id: 'gallery-capacity', title: 'Capacity Development Session', imageUrl: assets.capacityImage, imageAlt: 'NACETEM capacity development session', album: 'Capacity Development' },

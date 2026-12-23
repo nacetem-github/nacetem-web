@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Calendar, Download, Play, Tag, UserRound } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Calendar, Download, Play, Tag, UserRound } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 
@@ -112,6 +112,14 @@ export default function NewsDetail() {
                 {article.content.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
+                {article.relatedPublicationsUrl && (
+                  <Link
+                    to={article.relatedPublicationsUrl}
+                    className="mt-6 inline-flex items-center rounded-[6px] bg-emerald-700 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-800"
+                  >
+                    <BookOpen className="mr-2 h-4 w-4" /> View Related Policy Briefs
+                  </Link>
+                )}
               </div>
 
               <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:flex-wrap gap-4 sm:items-center sm:justify-between">
