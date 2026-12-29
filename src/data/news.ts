@@ -1,4 +1,5 @@
 import { assets } from '../assets';
+import { cyphercrescentFeature, cyphercrescentSummary, cyphercrescentTitle, type ResearchFeature } from './cyphercrescentFeature';
 import { nigeriaLicsNews2026 } from './nigerialics2026';
 
 export type NewsArticle = {
@@ -16,6 +17,7 @@ export type NewsArticle = {
   eventSlug?: string;
   sourceFileUrl?: string;
   relatedPublicationsUrl?: string;
+  feature?: ResearchFeature;
 };
 
 /** Official announcements that must stay visible even when news is served from the CMS database. */
@@ -25,21 +27,17 @@ export const newsArticles: NewsArticle[] = [
   ...nigeriaLicsNews2026,
   {
     id: 'cyphercrescent-final-report-featured-2026',
-    title: 'NACETEM Publishes CypherCrescent Final Report',
+    title: cyphercrescentTitle,
     slug: 'nacetem-publishes-cyphercrescent-final-report',
-    category: 'Research Publications',
+    category: 'Research & Innovation',
     date: 'December 2026',
     author: 'NACETEM',
-    summary: 'As CypherCrescent Limited marks its tenth anniversary, this assessment provides an opportunity to document its technological journey, evaluate its achievements and challenges, and examine its contributions to Nigeria’s oil and gas industry. The study offers an evidence-based assessment of the company’s technological innovations, operational contributions and capacity-development initiatives, with particular focus on its SEPAL software suite. It also examines the wider implications of its experience for indigenous technology development and national industrial advancement.',
-    content: [
-      'The study adopted a mixed-methods approach, combining quantitative and qualitative evidence from four sources: interviews with CypherCrescent’s management and technical personnel; surveys of client organisations using SEPAL; interviews with an academic consultant and representatives of four tertiary institutions; and a review of relevant company documents, institutional records and published literature. Nine client organisations were purposively selected, of which seven participated. Multiple users within participating organisations were allowed to respond, generating 13 individual responses. However, responses were unevenly distributed across the software suite: 12 related to SEPAL WRM, one to BFS and none to EPS.',
-      'Consequently, the findings are more robust for WRM, while evidence on BFS and EPS remains limited. The findings demonstrate that CypherCrescent has established indigenous software development capabilities supported by proprietary computational infrastructure, locally developed engineering expertise and original innovation. Its SEPAL platform integrates engineering functions across reservoir, wellbore and surface production operations, providing an indigenous alternative to imported petroleum engineering software. Notably, 80% of surveyed organisations reported partial or full substitution of previously used foreign software with SEPAL. All surveyed WRM users rated its functionality positively, with 50% rating it Excellent and 50% Good.',
-      'Overall, CypherCrescent’s ten-year experience demonstrates the potential of indigenous technology firms to advance technological self-reliance, improve industry performance and strengthen domestic engineering capabilities. Sustaining and scaling these contributions will require continued investment in R&D, stronger commercialisation strategies, effective institutional partnerships and an enabling policy environment that supports the development, ownership and adoption of indigenous technologies in Nigeria.',
-    ],
+    summary: cyphercrescentSummary,
+    content: cyphercrescentFeature.sections.flatMap((section) => section.paragraphs),
+    feature: cyphercrescentFeature,
     image: '/uploads/publications/technical-reports/cyphercrescent-final-report-2026-news-16x9.png',
-    imageAlt: 'CypherCrescent oil and gas innovation scene',
+    imageAlt: 'Illustration of oil and gas infrastructure connected by digital networks',
     sourceFileUrl: '/uploads/publications/technical-reports/cyphercrescent-final-report-2026-with-cover.pdf',
-    relatedPublicationsUrl: '/publications#policy-briefs',
   },
   {
     id: 'digital-filing-shift-save-nigeria-5bn',

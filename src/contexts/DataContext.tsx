@@ -118,7 +118,14 @@ function withDefaultEvents(items: EventItem[]) {
 function withPinnedNews(items: NewsItem[]) {
   if (!items.length) return defaultNews;
   const ids = new Set(items.map((item) => item.id));
-  return [...items, ...defaultNews.filter((item) => pinnedNewsIds.includes(item.id) && !ids.has(item.id))];
+  // Keep the approved research feature consistent when an older copy is cached or served by the CMS.
+  const currentItems = items.map((item) => {
+    const feature = defaultNews.find((seed) => seed.id === item.id && seed.feature);
+    return feature ? { ...item, title: feature.title, summary: feature.summary, content: feature.content,
+      category: feature.category, feature: feature.feature, imageAlt: feature.imageAlt,
+      sourceFileUrl: feature.sourceFileUrl, relatedPublicationsUrl: undefined } : item;
+  });
+  return [...currentItems, ...defaultNews.filter((item) => pinnedNewsIds.includes(item.id) && !ids.has(item.id))];
 }
 function withDefaultAnnouncements(items: AnnouncementItem[]) {
   const ids = new Set(items.map((item) => item.id));

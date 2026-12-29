@@ -1,3 +1,5 @@
+import type { ResearchFeature } from '../data/cyphercrescentFeature';
+
 export type ContentStatus = 'draft' | 'published';
 
 export interface ManagedFields {
@@ -20,6 +22,7 @@ export interface NewsItem extends ManagedFields {
   imageAlt: string;
   sourceFileUrl?: string;
   relatedPublicationsUrl?: string;
+  feature?: ResearchFeature;
   /** Slug of a related event; adds a "View Event" link to the article. */
   eventSlug?: string;
 }

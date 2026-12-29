@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Download, Play, Tag, UserRound } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
+import ResearchNewsFeature from '../components/ResearchNewsFeature';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -79,10 +80,11 @@ export default function NewsDetail() {
               )}
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-white leading-tight max-w-4xl">
+            <h1 className={`${article.feature ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-3xl sm:text-5xl lg:text-6xl'} font-serif text-white leading-tight max-w-4xl`}>
               {article.title}
             </h1>
-            {article.sourceFileUrl && <a href={article.sourceFileUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center rounded-[6px] border border-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-gold hover:bg-gold hover:text-slate-900"><Download className="mr-2 h-4 w-4" /> View Source File</a>}
+            {article.feature && <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">{article.summary}</p>}
+            {article.sourceFileUrl && !article.feature && <a href={article.sourceFileUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center rounded-[6px] border border-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-gold hover:bg-gold hover:text-slate-900"><Download className="mr-2 h-4 w-4" /> View Source File</a>}
           </motion.div>
         </div>
       </section>
@@ -90,13 +92,14 @@ export default function NewsDetail() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <div className={`image-frame rounded-2xl border border-slate-200 shadow-sm mb-12 ${article.eventSlug ? 'bg-slate-900' : ''}`}>
+            <figure className={`image-frame rounded-2xl border border-slate-200 shadow-sm mb-12 ${article.eventSlug ? 'bg-slate-900' : ''}`}>
               <img
                 src={article.image}
                 alt={article.imageAlt}
                 className={article.eventSlug ? 'mx-auto w-full h-auto max-h-[900px] object-contain' : 'w-full h-[260px] sm:h-[420px] object-cover'}
               />
-            </div>
+              {article.feature && <figcaption className="bg-slate-50 px-5 py-4 text-sm leading-6 text-slate-600">{article.feature.caption}</figcaption>}
+            </figure>
 
             <article className="max-w-3xl mx-auto">
               {article.author && (
@@ -104,11 +107,11 @@ export default function NewsDetail() {
                   Written by {article.author}
                 </p>
               )}
-              <p className="text-xl text-slate-700 leading-relaxed mb-10 font-serif border-l-4 border-gold pl-6">
+              {!article.feature && <p className="text-xl text-slate-700 leading-relaxed mb-10 font-serif border-l-4 border-gold pl-6">
                 {article.summary}
-              </p>
+              </p>}
 
-              <div className="space-y-6 text-slate-700 leading-8 text-[15px] sm:text-base">
+              {article.feature ? <ResearchNewsFeature feature={article.feature} reportUrl={article.sourceFileUrl} /> : <div className="space-y-6 text-slate-700 leading-8 text-[15px] sm:text-base">
                 {article.content.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -120,7 +123,7 @@ export default function NewsDetail() {
                     <BookOpen className="mr-2 h-4 w-4" /> View Related Policy Briefs
                   </Link>
                 )}
-              </div>
+              </div>}
 
               <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:flex-wrap gap-4 sm:items-center sm:justify-between">
                 <Link
